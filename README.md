@@ -4,23 +4,19 @@ Creates a KVM domain backed by cloud-init on a libvirt hypervisor. The primary d
 
 ## Usage
 
-### Single NIC, DHCP
-
 ```hcl
 module "vm" {
   source = "github.com/arndes/terraform-libvirt-domain?ref=v0.1.0"
 
   name               = "myvm"
   base_image_path    = "/var/lib/libvirt/images/ubuntu-24.04-server-cloudimg-amd64.img"
-  disk_size          = 20
   network_interfaces = ["default"]
 
-  cloud_init_user_data      = file("${path.module}/user-data.yaml")
   cloud_init_network_config = file("${path.module}/network-config.yaml")
 }
 ```
 
-### Two NICs — first DHCP, second static with a route
+Two NICs with a static interface and a route:
 
 ```hcl
 module "vm" {
@@ -28,10 +24,8 @@ module "vm" {
 
   name               = "myvm"
   base_image_path    = "/var/lib/libvirt/images/ubuntu-24.04-server-cloudimg-amd64.img"
-  disk_size          = 20
   network_interfaces = [module.net1.network_name, module.net2.network_name]
 
-  cloud_init_user_data = file("${path.module}/user-data.yaml")
   cloud_init_network_config = templatefile("${path.module}/network-config.yaml.tpl", {
     vm_address = "10.0.2.10/24"
     gateway    = module.net2.gateway
@@ -39,26 +33,6 @@ module "vm" {
   })
 }
 ```
-
-### Extra data disks
-
-```hcl
-module "vm" {
-  source = "github.com/arndes/terraform-libvirt-domain?ref=v0.1.0"
-
-  name               = "myvm"
-  base_image_path    = "/var/lib/libvirt/images/ubuntu-24.04-server-cloudimg-amd64.img"
-  disk_size          = 20
-  network_interfaces = ["default"]
-
-  extra_disks = [
-    { size = 50 },
-    { size = 100 },
-  ]
-}
-```
-
-Extra disks are attached as virtio devices `vdb`–`vdh` (maximum 7).
 
 ## Inputs
 
