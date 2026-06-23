@@ -8,7 +8,7 @@ Creates a KVM domain backed by cloud-init on a libvirt hypervisor. The primary d
 
 ```hcl
 module "vm" {
-  source = "../modules/domain"
+  source = "github.com/arndes/terraform-libvirt-domain?ref=v0.1"
 
   name               = "myvm"
   base_image_path    = "/var/lib/libvirt/images/ubuntu-24.04-server-cloudimg-amd64.img"
@@ -24,7 +24,7 @@ module "vm" {
 
 ```hcl
 module "vm" {
-  source = "../modules/domain"
+  source = "github.com/arndes/terraform-libvirt-domain?ref=v0.1"
 
   name               = "myvm"
   base_image_path    = "/var/lib/libvirt/images/ubuntu-24.04-server-cloudimg-amd64.img"
@@ -44,7 +44,7 @@ module "vm" {
 
 ```hcl
 module "vm" {
-  source = "../modules/domain"
+  source = "github.com/arndes/terraform-libvirt-domain?ref=v0.1"
 
   name               = "myvm"
   base_image_path    = "/var/lib/libvirt/images/ubuntu-24.04-server-cloudimg-amd64.img"
